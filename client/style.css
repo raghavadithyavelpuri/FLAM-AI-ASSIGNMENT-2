@@ -1,0 +1,175 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    background-color: #f0f2f5;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.toolbar {
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 10;
+}
+
+button {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #e0e0e0;
+}
+
+button.active {
+    background: #e6f7ff;
+    border-color: #1890ff;
+    color: #1890ff;
+}
+
+.properties, .tools, .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-right: 1px solid #eee;
+    padding-right: 20px;
+}
+
+.users {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+}
+
+.user-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #ccc;
+    position: relative;
+}
+
+.canvas-container {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+canvas {
+    background-color: #ffffff;
+    cursor: crosshair;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+#cursors-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.remote-cursor {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: transform 0.05s linear;
+    box-shadow: 0 0 2px rgba(0,0,0,0.3);
+    z-index: 100;
+}
+
+.remote-cursor-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+/* App Overlay Styles */
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+.overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.modal h2 { margin-bottom: 20px; }
+
+.input-group {
+    margin-bottom: 15px;
+}
+.input-group label {
+    display: block; margin-bottom: 5px; font-weight: bold;
+}
+.input-group input {
+    width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
+}
+
+.primary-btn {
+    width: 100%; background: #1890ff; color: white; border: none; padding: 10px; font-weight: bold;
+}
+.primary-btn:hover { background: #096dd9; }
+
+#metrics-overlay {
+    position: fixed; bottom: 10px; right: 10px;
+    background: rgba(0,0,0,0.7); color: lime;
+    padding: 5px 10px; border-radius: 4px;
+    font-family: monospace; z-index: 50; pointer-events: none;
+}

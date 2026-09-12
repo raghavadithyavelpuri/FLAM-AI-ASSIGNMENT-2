@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Canvas</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Metrics -->
+    <div id="metrics-overlay">
+        FPS: <span id="fps-display">0</span> | Ping: <span id="ping-display">0</span>ms
+    </div>
+
+    <!-- Main App -->
+    <div id="app">
+        <div class="toolbar">
+        <div class="tools">
+            <button id="tool-move">✋</button>
+            <button id="tool-brush" class="active">🖌️</button>
+            <button id="tool-eraser">🧹</button>
+            <button id="tool-rect">🟥</button>
+            <button id="tool-circle">⭕</button>
+            <button id="tool-line">➖</button>
+            <button id="tool-text">🔤</button>
+        </div>
+        <div class="properties">
+            <input type="color" id="color-picker" value="#000000">
+            <input type="range" id="width-picker" min="1" max="50" value="5">
+            <span id="width-display">5px</span>
+        </div>
+        <div class="actions">
+            <button id="btn-undo">↩️</button>
+            <button id="btn-redo">↪️</button>
+            <button id="btn-clear">🗑️</button>
+            <button id="btn-save">💾 Save</button>
+        </div>
+        <div class="users" id="user-list">
+            <!-- User avatars/badges will appear here -->
+        </div>
+    </div>
+    
+    <div class="canvas-container">
+        <canvas id="drawing-canvas"></canvas>
+        <div id="cursors-container"></div>
+    </div>
+    </div> <!-- Close #app -->
+
+    <script type="module" src="./main.ts"></script>
+</body>
+</html>
