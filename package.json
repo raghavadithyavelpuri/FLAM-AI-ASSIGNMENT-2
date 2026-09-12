@@ -2,7 +2,7 @@
   "name": "collaborative-canvas",
   "version": "1.0.0",
   "description": "Real-Time Collaborative Drawing Canvas",
-  "main": "server/server.ts",
+  "main": "dist/server/server.js",
   "scripts": {
     "dev": "concurrently \"vite\" \"tsx server/server.ts\"",
     "build": "vite build && tsc --project server/tsconfig.json",
